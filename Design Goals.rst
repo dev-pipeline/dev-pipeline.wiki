@@ -34,3 +34,6 @@ When possible (keeping in mind tool-agnosticism), dev-pipeline should
 warn about poor behavior and usage, but it should not obstruct a user.
 Users should be free to experiment with patterns and usage, even if for
 no purpose besides exploring ideas.
+
+
+.. _CMake: https://cmake.org

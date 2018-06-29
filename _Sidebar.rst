@@ -5,6 +5,7 @@
   * CMake_
 
 * Profiles_
+* Releases_
 * `Design Goals`_
 
 
@@ -13,3 +14,4 @@
 .. _Getting Started: Getting%20Started
 .. _Home: Home
 .. _Profiles: Profiles
+.. _Releases: Releases

@@ -5,6 +5,18 @@ supported source control and build tools (including none at all).
 If you don't already have :code:`git` and :code:`cmake` installed, do so
 now.
 
+
+Installing
+----------
+The easiest way to install dev-pipeline is using pip_; if you don't
+already have it installed, pip should be available through the package
+manager on any Linux distribution.
+
+.. code:: bash
+
+    $ pip install dev-pipeline
+
+
 build.config
 ------------
 The heart of every project is the configuration: :code:`build.config`.
@@ -249,4 +261,5 @@ If you want to control more fine-grained aspects of your builds (e.g., compilati
 
 .. _fmt: https://github.com/fmtlib/fmt/
 .. _CMake: https://cmake.org
+.. _pip: https://pip.pypa.io/
 .. _Profiles: Profiles

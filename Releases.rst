@@ -1,10 +1,12 @@
 Releases
 --------
-+---------+--------------+
-| Version | Release Date |
-+=========+==============+
-| 0.1.0   | 28 June 2018 |
-+---------+--------------+
++------=---+--------------+
+| Version  | Release Date |
++==========+==============+
+| 0.1.0    | 28 June 2018 |
++----------+--------------+
+| `0.2.0`_ |     TDB      |
++---------++--------------+
 
 
 Keys
@@ -41,3 +43,6 @@ Official releases are tagged using the following key:
     glCbm0SqqSpLAJ0Q2pwMU9EHy+M7eG3pR/wf416D6wZt
     =uEB2
     -----END PGP PUBLIC KEY BLOCK-----
+
+
+.. _0.2.0: Release%20Notes%200.2.0

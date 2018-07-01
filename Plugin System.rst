@@ -27,6 +27,12 @@ matter, but it must be unique on any installed system.  A good naming
 convention is to simply use the name of whatever tool you're adding
 support for (e.g., :code:`bzr` or :code:`meson`).
 
+All the hooks into dev-pipeline need to be in :code:`__init__.py`.
+Because new types of plugins may be supported in the future, good
+practice suggests putting *only* the necessary functions and variables
+in thsi file, and keeping the actual functionality your plugin provides
+elsewhere.
+
 The :code:`setup.py` has additional requirements because
 :code:`devpipeline_plugins` is a namespace package.  In short, you'll
 need to explicitly list your package instead of depending on
@@ -61,6 +67,14 @@ pluign), please see the appropriate guide:
 
 * `Writing SCM Plugins`_
 * `Writing Builder Plugins`_
+
+
+Installing Pluigns
+------------------
+dev-pipeline will detect any plugin installed in under the
+:code:`devpipeline_plugins` package; provided its available to the python
+installation that's executing dev-pipeline, no further actions are
+required to make the plugin available.
 
 
 .. _version 0.2.0: Release%20Notes%200.2.0

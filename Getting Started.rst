@@ -14,7 +14,24 @@ manager on any Linux distribution.
 
 .. code:: bash
 
-    $ pip install dev-pipeline
+    $ pip3 install dev-pipeline
+
+
+Installing for Developers
+~~~~~~~~~~~~~~~~~~~~~~~~~
+If you want to go bleeding edge, or if you're a dev-pipeline developer,
+you can install directly from the repository checkout.
+
+.. code:: bash
+
+    $ git clone https://github.com/dev-pipeline/dev-pipeline.git
+    $ cd dev-pipeline
+    $ pip3 install --user -e .
+
+Note that this method is less reliable than installing using the
+previous command; the live repo is under active development, so it's
+easy for bugs to slip in.  In addition, code is being migrated to
+plugins and expected functionality may not be available.
 
 
 build.config

@@ -4,7 +4,7 @@
 
   * CMake_
 
-* Develope Guides
+* Developer Guides
 
   * `Plugin System`_
   * `Writing SCM or Builder Plugins`_

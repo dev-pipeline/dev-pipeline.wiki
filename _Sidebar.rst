@@ -7,8 +7,7 @@
 * Develope Guides
 
   * `Plugin System`_
-  * `Writing SCM Plugins`_
-  * `Writing Builder Plugins`_
+  * `Writing SCM or Builder Plugins`_
 
 * Profiles_
 * Releases_
@@ -22,5 +21,4 @@
 .. _Plugin System: Plugin%20System
 .. _Profiles: Profiles
 .. _Releases: Releases
-.. _Writing SCM Plugins: Writing%20SCM%20Plugins
-.. _Writing Builder Plugins: Writing%20Builder%20Plugins
+.. _Writing SCM or Builder Plugins: Writing%20SCM%20or%20Builder%20Plugins

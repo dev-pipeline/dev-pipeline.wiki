@@ -1,4 +1,5 @@
 This list is not exhaustive, but is intended to cover the high points.
+For a full list of changes, check `the corresponding project`_.
 
 New Features
 ------------
@@ -21,3 +22,4 @@ Enhancements
 .. _cmake: https://github.com/dev-pipeline/dev-pipeline-cmake
 .. _git: https://github.com/dev-pipeline/dev-pipeline-git
 .. _plugin system: Plugin%20System
+.. _the corresponding project: https://github.com/orgs/dev-pipeline/projects/1

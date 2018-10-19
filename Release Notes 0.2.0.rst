@@ -4,8 +4,8 @@ For a full list of changes, check `the corresponding project`_.
 New Features
 ------------
 * dev-pipeline supports a `plugin system`_.  Tooling that had built in
-  support in the 0.1.x releases (i.e., git_ and cmake_) has been moved to
-  plugins.
+  support in the 0.1.x releases (i.e., git_, cmake_, and all commands)
+  has been moved to plugins.
 * :code:`dev-pipeline build-order` learned to generate dependency graphs
   based on layered architecture.  Components are organized into layers
   automatically based on their dependencies; a component is only

@@ -53,8 +53,8 @@ For now we'll use the fmt_ library, so start with these contents:
 .. code:: ini
 
     [fmtlib]
-    scm = git
-    build = cmake
+    scm.tool = git
+    build.tool = cmake
     git.uri = https://github.com/fmtlib/fmt
     git.revision = 5.0.0
 
@@ -129,7 +129,7 @@ project.
     -- Installing: install/usr/local/include/fmt/posix.h
 
 If it's not obvious, :code:`dev-pipeline bootstrap` will clone (or
-update, if the working copy exists), buidl it, and install it.  If you
+update, if the working copy exists), build it, and install it.  If you
 check the contents of your build directory, you'll see a folder called
 :code:`fmtlib` that looks exactly like a regular CMake build folder;
 yuou can even go in that folder and use :code:`make` manually if you
@@ -151,17 +151,17 @@ the following:
 .. code:: ini
 
     [fmtdemo]
-    scm = git
-    build = cmake
+    scm.tool = git
+    build.tool = cmake
     git.uri = https://github.com/snewell/fmtdemo
-    no_install =
+    build.no_install =
     depends =
         fmtlib
     cmake.args = -Dfmt_DIR=${fmtlib:dp.build_dir}/install/usr/local/lib64/cmake/fmt
 
 Most of this looks similar, but there are a few new bits.
 
-* :code:`no_install` just tells dev-pipeline this component doesn't
+* :code:`build.no_install` just tells dev-pipeline this component doesn't
   install anything.
 * :code:`depends` is a comma-separated list of components
   :code:`fmtdemo` depends on, whether during the checkout or build
@@ -223,38 +223,47 @@ can of course be overriden.
 .. code:: ini
 
     [DEFAULT]
-    build = cmake
-    scm = git
+    build.tool = cmake
+    scm.tool = git
 
 Now, the :code:`camke.args` entry for :code:`fmtdemo` is ugly, and if
 multiple things need tg use :code:`fmtlib` we're going to end up wtih
-copy/pasted configuration.  Let's make a variable to store those
-arguments for us under :code:`fmtlib`.
+copy/pasted configuration.  In addition, your system might have installed
+to a different path.  Let's fix both of these problems.
+
 
 .. code:: ini
 
+    [fmtlib]
+    # ...
+    build.artifact_paths =
+        cmake_path=fmt-targets.cmake
     dep_args =
-        -Dfmt_DIR=${dp.build_dir}/install/usr/local/lib64/cmake/fmt
+        -Dfmt_DIR=${dp.build.artifact_path.cmake_path}
 
-With this in place, :code:`fmtdemo`, as well as anything else that
-depends on :code:`fmtlib`, can use that variable.  The final
+This tells dev-pipeline to find the file :code:`fmt-targets.cmake` and
+store its location in the key :code:`dp.build.artifact_path.cmake_path`;
+that helps solve the portability issue.  Next, we'll use that key to put
+:code:`fmtlib`'s dependent arguments with the actual package.  The final
 :code:`build.config` should look something like this:
 
 .. code:: ini
 
     [DEFAULT]
-    build = cmake
-    scm = git
+    build.tool = cmake
+    scm.tool = git
 
     [fmtlib]
     git.uri = https://github.com/fmtlib/fmt
     git.revision = 5.0.0
+    build.artifact_paths =
+        cmake_path=fmt-targets.cmake
     dep_args =
-        -Dfmt_DIR=${dp.build_dir}/install/usr/local/lib64/cmake/fmt
+        -Dfmt_DIR=${dp.build.artifact_path.cmake_path}
 
     [fmtdemo]
     git.uri = https://github.com/snewell/fmtdemo
-    no_install =
+    build.no_install =
     depends =
         fmtlib
     cmake.args =

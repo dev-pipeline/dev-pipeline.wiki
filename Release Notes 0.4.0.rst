@@ -15,6 +15,12 @@ Enhancements
 * Many configuration options support list syntax now.  This is especially
   useful when dealing with enviornment variables since dev-pipeline will use
   the proper separator without needing to add it to configuration files.
+* Early support for Windows/Visual Studio in the CMake plugin.  This was
+  sufficient to complete a full build of a dev-pipeline project, in both
+  debug and release builds.
+* The git plugin learned new sanitizers; if a component uses git but doesn't
+  specify a uri or revision, a warning will be emitted during project
+  configuration.
 
 
 Changes
